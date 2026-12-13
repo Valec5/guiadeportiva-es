@@ -27,7 +27,6 @@ const readingTime = Math.ceil(
 );
 const longDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const updatedFormatted = longDate.format(modifiedDate);
-const publishedFormatted = longDate.format(publishDate);
 
 const categoryLabel = category === 'running' ? 'Running' : 'Comparativas';
 const categoryHref = `/${category}/`;
@@ -95,12 +94,6 @@ const breadcrumbSchema = {
           <span class="vrule" aria-hidden="true"></span>
           <div class="meta">
             <time datetime={modifiedDate.toISOString()}>Actualizado el {updatedFormatted}</time>
-            {updatedDate && (
-              <>
-                <span>·</span>
-                <span>Publicado el {publishedFormatted}</span>
-              </>
-            )}
             <span>·</span>
             <span>{readingTime} min de lectura</span>
           </div>
@@ -216,9 +209,7 @@ const breadcrumbSchema = {
                 <span class="tag">{r.data.category === 'running' ? 'Running' : 'Comparativas'}</span>
                 <h3>{r.data.title}</h3>
                 <div class="r-meta">
-                  {new Intl.DateTimeFormat('es-ES', { month: 'short', year: 'numeric' }).format(r.data.publishDate)}
-                  {' · '}
-                  {Math.ceil((r.body?.split(/\s+/).length ?? 0) / 200)} min
+                  {Math.ceil((r.body?.split(/\s+/).length ?? 0) / 200)} min de lectura
                 </div>
               </div>
             </a>

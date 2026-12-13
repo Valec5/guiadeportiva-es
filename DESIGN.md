@@ -86,12 +86,12 @@ components:
     textColor: "{colors.paper}"
     rounded: "{rounded.md}"
     padding: "14px 28px"
-    height: "48px"
+    height: "52px"
   button-affiliate-sm:
     backgroundColor: "{colors.orange-dark}"
     textColor: "{colors.paper}"
     rounded: "{rounded.sm}"
-    padding: "7px 12px"
+    padding: "8px 12px 8px 14px"
   button-primary:
     backgroundColor: "{colors.orange-dark}"
     textColor: "{colors.paper}"
@@ -191,8 +191,9 @@ Plano por defecto, con capas tonales (papel blanco sobre papel cálido) y bordes
 respuesta a estado (hover de tarjetas) o para separar elementos fijos (barra móvil, cajón).
 
 ### Shadow Vocabulary
-- **CTA en reposo** (`0 1px 2px rgba(199,68,10,.25)`), **hover** (`0 10px 22px -10px rgba(232,80,10,.45)` con
-  `translateY(-2px)`, solo con `hover: hover`) y **activo** (`0 2px 6px -2px rgba(232,80,10,.4)`).
+- **CTA en reposo** (`inset 0 -3px 0 rgba(26,23,20,.16), 0 1px 2px rgba(199,68,10,.25)`), **hover** (añade
+  `0 10px 22px -10px rgba(232,80,10,.45)` con `translateY(-2px)`, solo con `hover: hover`) y **activo**
+  (`0 1px 2px rgba(199,68,10,.3)` con `translateY(1px)`).
 - Las tarjetas no llevan sombra: en hover cambian el borde a naranja.
 - **Barra fija** (`0 -10px 30px -18px rgba(26,23,20,.35)`): `StickyPick` en móvil.
 
@@ -205,9 +206,13 @@ Esquinas suavemente redondeadas, nunca pill: 5px en etiquetas, 8px en botones pe
 
 ### Buttons
 - **CTA de afiliado grande** (`.aff-cta .btn-aff--lg`): `#E8500A`, texto blanco 19px/700, 14px 28px (16px 24px y
-  ancho completo en móvil), mín. 48px de alto, radio 10px. Caja `.aff-cta` en papel cálido con borde, 40px arriba y
-  abajo. Foco: contorno 2px `#C7440A` con 2px de separación. Texto fijo: "Ver precio actual y disponibilidad en Amazon →".
-- **CTA compacto** (`.btn-aff--sm`): `#C7440A`, 13.5px/600, 7px 12px (mín. 40px de alto en táctil), radio 8px.
+  ancho completo en móvil), mín. 52px de alto, radio 10px, canto inferior de 3px (sombra interior en tinta al 16 %)
+  para que se lea como botón. Hover: `#C7440A` y sube 2px; activo: `#A83B08` y baja 1px. Caja `.aff-cta` en papel
+  cálido con borde, 40px arriba y abajo. Foco (todos los `.btn-aff`): contorno 3px en tinta `#1A1714` con 3px de
+  separación, visible sobre naranja y sobre papel. Texto fijo: "Ver precio actual y disponibilidad en Amazon →".
+- **CTA compacto** (`.btn-aff--sm`): `#C7440A`, 14px/700, 8px 12px 8px 14px, radio 8px, canto inferior de 2px y
+  flecha de salida (máscara SVG en `::after`, invisible para lectores de pantalla) que avanza 3px en hover.
+  Mín. 36px de alto con ratón y 44px en táctil (también en la barra fija móvil). Hover `#A83B08`, activo `#96350A`.
 - **Primario** (`.btn-primary`, `#C7440A`) y **secundario** (`.btn-secondary`): portada y contacto, mín. 48px.
 
 ### Cards / Containers

@@ -18,7 +18,6 @@ const { articles, title = 'Últimas guías' } = Astro.props;
       {articles.map(art => {
         const readingTime = Math.ceil((art.body?.split(/\s+/).length ?? 0) / 200);
         const catLabel = art.data.category === 'running' ? 'Running' : 'Comparativas';
-        const dateStr = new Intl.DateTimeFormat('es-ES', { month: 'short', year: 'numeric' }).format(art.data.publishDate);
         return (
           <article class="post-card">
             <a href={`/${art.slug}/`} tabindex="-1" aria-hidden="true">
@@ -33,9 +32,7 @@ const { articles, title = 'Últimas guías' } = Astro.props;
                 <p class="pc-excerpt">{art.data.excerpt}</p>
               )}
               <div class="pc-meta">
-                <span>{dateStr}</span>
-                <span>·</span>
-                <span>{readingTime} min</span>
+                <span>{readingTime} min de lectura</span>
               </div>
             </div>
           </article>
