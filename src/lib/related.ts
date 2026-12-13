@@ -1,0 +1,30 @@
+// "Guías relacionadas" at the end of each article, chosen by topic so every guide receives links from
+// related guides (helps readers and helps Google discover pages that are not indexed yet).
+// Articles missing from this map fall back to the newest articles of the same category.
+export const relatedBySlug: Record<string, string[]> = {
+  'zapatillas-running-pronador': ['asics-kayano-31-vs-brooks-adrenaline-gts-25', 'asics-vs-brooks', 'como-saber-si-soy-pronador'],
+  'zapatillas-running-calidad-precio': ['mejores-zapatillas-nike-running', 'nike-pegasus-41-vs-brooks-ghost-16', 'mejores-zapatillas-hoka'],
+  'zapatillas-running-mujer': ['mejores-zapatillas-on-running', 'mejores-zapatillas-hoka', 'como-saber-si-soy-pronador'],
+  'zapatillas-running-baratas': ['mejores-zapatillas-trail-running-baratas', 'mejores-zapatillas-nike-running', 'cuanto-duran-zapatillas-running'],
+  'zapatillas-running-principiantes': ['como-saber-si-soy-pronador', 'nike-pegasus-41-vs-brooks-ghost-16', 'asics-vs-brooks'],
+  'zapatillas-running-dolor-rodilla': ['zapatillas-running-pronador', 'zapatillas-running-peso-pesado', 'hoka-clifton-9-vs-bondi-9'],
+  'zapatillas-maraton': ['nike-alphafly-vs-adidas-adizero', 'mejores-zapatillas-nike-running', 'on-running-vs-hoka'],
+  'nike-alphafly-vs-adidas-adizero': ['zapatillas-maraton', 'mejores-zapatillas-nike-running', 'nike-pegasus-41-vs-brooks-ghost-16'],
+  'zapatillas-running-entrenamiento-diario': ['on-running-vs-hoka', 'mejores-zapatillas-on-running', 'hoka-clifton-9-vs-bondi-9'],
+  'zapatillas-running-peso-pesado': ['zapatillas-running-dolor-rodilla', 'hoka-clifton-9-vs-bondi-9', 'mejores-zapatillas-hoka'],
+  'mejores-zapatillas-hoka': ['on-running-vs-hoka', 'hoka-clifton-9-vs-bondi-9', 'mejores-zapatillas-on-running'],
+  'mejores-zapatillas-on-running': ['on-running-vs-hoka', 'mejores-zapatillas-hoka', 'zapatillas-running-entrenamiento-diario'],
+  'on-running-vs-hoka': ['mejores-zapatillas-on-running', 'mejores-zapatillas-hoka', 'hoka-clifton-9-vs-bondi-9'],
+  'mejores-zapatillas-nike-running': ['nike-pegasus-41-vs-brooks-ghost-16', 'nike-alphafly-vs-adidas-adizero', 'zapatillas-maraton'],
+  'asics-vs-brooks': ['asics-kayano-31-vs-brooks-adrenaline-gts-25', 'nike-pegasus-41-vs-brooks-ghost-16', 'zapatillas-running-pronador'],
+  'mejores-zapatillas-crossfit': ['mejores-zapatillas-gym-hombre', 'mejores-zapatillas-padel-hombre', 'mejores-zapatillas-spinning'],
+  'mejores-zapatillas-gym-hombre': ['mejores-zapatillas-crossfit', 'mejores-zapatillas-spinning', 'mejores-zapatillas-padel-hombre'],
+  'mejores-zapatillas-trail-running-baratas': ['zapatillas-running-baratas', 'cuanto-duran-zapatillas-running', 'zapatillas-running-calidad-precio'],
+  'mejores-zapatillas-spinning': ['mejores-zapatillas-gym-hombre', 'mejores-zapatillas-crossfit', 'mejores-zapatillas-padel-hombre'],
+  'mejores-zapatillas-padel-hombre': ['mejores-zapatillas-gym-hombre', 'mejores-zapatillas-crossfit', 'mejores-zapatillas-trail-running-baratas'],
+  'nike-pegasus-41-vs-brooks-ghost-16': ['zapatillas-running-entrenamiento-diario', 'asics-vs-brooks', 'mejores-zapatillas-nike-running'],
+  'hoka-clifton-9-vs-bondi-9': ['mejores-zapatillas-hoka', 'on-running-vs-hoka', 'zapatillas-running-peso-pesado'],
+  'asics-kayano-31-vs-brooks-adrenaline-gts-25': ['zapatillas-running-pronador', 'asics-vs-brooks', 'como-saber-si-soy-pronador'],
+  'cuanto-duran-zapatillas-running': ['zapatillas-running-entrenamiento-diario', 'mejores-zapatillas-trail-running-baratas', 'zapatillas-running-peso-pesado'],
+  'como-saber-si-soy-pronador': ['zapatillas-running-pronador', 'asics-kayano-31-vs-brooks-adrenaline-gts-25', 'zapatillas-running-dolor-rodilla'],
+};
