@@ -372,9 +372,12 @@ footer.site-footer .logo .es { color: var(--foot-muted); }
   .foot-top { grid-template-columns: 1fr 1fr; }
   .rel-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 740px) {
+/* Six menu items + logo need ~1000px; below that, the burger menu. */
+@media (max-width: 1024px) {
   .nav-links { display: none; }
   .nav-burger { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); cursor: pointer; }
+}
+@media (max-width: 740px) {
   .byline .vrule { display: none; }
   .foot-top { grid-template-columns: 1fr; gap: 32px; }
   .rel-grid { grid-template-columns: 1fr; }
