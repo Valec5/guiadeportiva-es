@@ -1,5 +1,6 @@
 ---
 import CardImage from './CardImage.astro';
+import { categoryLabel, categoryHref } from '../lib/categories';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -17,14 +18,14 @@ const { articles, title = 'Últimas guías' } = Astro.props;
     <div class="posts-grid">
       {articles.map(art => {
         const readingTime = Math.ceil((art.body?.split(/\s+/).length ?? 0) / 200);
-        const catLabel = art.data.category === 'running' ? 'Running' : 'Comparativas';
+        const catLabel = categoryLabel(art.data.category);
         return (
           <article class="post-card">
             <a href={`/${art.slug}/`} tabindex="-1" aria-hidden="true">
               <div class="pc-img"><CardImage article={art} /></div>
             </a>
             <div class="pc-body">
-              <a href={`/${art.data.category}/`} class="tag">{catLabel}</a>
+              <a href={categoryHref(art.data.category)} class="tag">{catLabel}</a>
               <h2 class="post-card-title">
                 <a href={`/${art.slug}/`}>{art.data.title}</a>
               </h2>

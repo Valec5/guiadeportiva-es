@@ -1,10 +1,11 @@
 import { defineCollection, z } from 'astro:content';
+import { CATEGORY_SLUGS } from '../lib/categories';
 
 const articles = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
-    category: z.enum(['running', 'comparativas']),
+    category: z.enum(CATEGORY_SLUGS),
     keyword: z.string(),
     seoTitle: z.string(),
     seoDescription: z.string(),

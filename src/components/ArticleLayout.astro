@@ -1,4 +1,5 @@
 ---
+import { categoryLabel as catLabel, categoryHref as catHref } from '../lib/categories';
 import Layout from './Layout.astro';
 import CardImage from './CardImage.astro';
 import FAQSchema from './FAQSchema.astro';
@@ -28,8 +29,8 @@ const readingTime = Math.ceil(
 const longDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const updatedFormatted = longDate.format(modifiedDate);
 
-const categoryLabel = category === 'running' ? 'Running' : 'Comparativas';
-const categoryHref = `/${category}/`;
+const categoryLabel = catLabel(category);
+const categoryHref = catHref(category);
 const schemaData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -206,7 +207,7 @@ const breadcrumbSchema = {
             <a href={`/${r.slug}/`} class="rel-card">
               <div class="r-img"><CardImage article={r} /></div>
               <div class="r-body">
-                <span class="tag">{r.data.category === 'running' ? 'Running' : 'Comparativas'}</span>
+                <span class="tag">{catLabel(r.data.category)}</span>
                 <h3>{r.data.title}</h3>
                 <div class="r-meta">
                   {Math.ceil((r.body?.split(/\s+/).length ?? 0) / 200)} min de lectura

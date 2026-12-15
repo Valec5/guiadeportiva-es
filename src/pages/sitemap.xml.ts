@@ -18,6 +18,7 @@ export async function GET(context: APIContext) {
   const staticPages = [
     { url: `${site}/`, priority: '1.0', changefreq: 'weekly', lastmod: latest(articles) },
     { url: `${site}/running/`, priority: '0.9', changefreq: 'weekly', lastmod: latest(inCategory('running')) },
+    { url: `${site}/otros-deportes/`, priority: '0.9', changefreq: 'weekly', lastmod: latest(inCategory('otros-deportes')) },
     { url: `${site}/comparativas/`, priority: '0.9', changefreq: 'weekly', lastmod: latest(inCategory('comparativas')) },
     { url: `${site}/sobre-nosotros/`, priority: '0.5', changefreq: 'monthly', lastmod: staticPageLastmod['/sobre-nosotros/'] },
     { url: `${site}/metodologia/`, priority: '0.5', changefreq: 'monthly', lastmod: staticPageLastmod['/metodologia/'] },

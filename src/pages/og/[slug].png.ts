@@ -1,8 +1,8 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { renderOgImage } from '../../lib/og';
+import { categoryLabel } from '../../lib/categories';
 
-const categoryLabel = { running: 'Running', comparativas: 'Comparativas' } as const;
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const articles = await getCollection('articles');
@@ -11,7 +11,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     { params: { slug: 'default' }, props: { title: 'Las mejores zapatillas deportivas para cada corredor' } },
     ...articles.map(a => ({
       params: { slug: a.slug },
-      props: { title: a.data.title, label: categoryLabel[a.data.category] },
+      props: { title: a.data.title, label: categoryLabel(a.data.category) },
     })),
   ];
 };

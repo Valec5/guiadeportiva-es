@@ -17,6 +17,7 @@ const latestArticles = [...allArticles]
   .slice(0, 6);
 const modelCount = new Set(allArticles.flatMap(a => extractProducts(a.body).map(p => p.name))).size;
 const runningCount = allArticles.filter(a => a.data.category === 'running').length;
+const otrosCount = allArticles.filter(a => a.data.category === 'otros-deportes').length;
 const comparativasCount = allArticles.filter(a => a.data.category === 'comparativas').length;
 
 const categories = [
@@ -25,6 +26,12 @@ const categories = [
     label: 'Running',
     description: 'Zapatillas para rodajes, entrenamientos y carreras. Por tipo de pisada, distancia y presupuesto.',
     count: runningCount,
+  },
+  {
+    slug: 'otros-deportes',
+    label: 'Otros deportes',
+    description: 'Crossfit, gimnasio, spinning y pádel: zapatillas pensadas para cada deporte, no para correr.',
+    count: otrosCount,
   },
   {
     slug: 'comparativas',

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryArchive from '../../components/CategoryArchive.astro';
+
+const articles = await getCollection('articles', a => a.data.category === 'otros-deportes');
+articles.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+const groups = [
+  {
+    label: 'Entrenamiento en sala',
+    links: [
+      { href: '/mejores-zapatillas-crossfit/', text: 'Zapatillas de crossfit' },
+      { href: '/mejores-zapatillas-gym-hombre/', text: 'Zapatillas de gym para hombre' },
+      { href: '/mejores-zapatillas-spinning/', text: 'Zapatillas de spinning' },
+    ],
+  },
+  {
+    label: 'Deportes de raqueta',
+    links: [
+      { href: '/mejores-zapatillas-padel-hombre/', text: 'Zapatillas de pádel para hombre' },
+    ],
+  },
+  {
+    label: 'Si también corres',
+    links: [
+      { href: '/running/', text: 'Todas las guías de running' },
+      { href: '/mejores-zapatillas-trail-running-baratas/', text: 'Trail running baratas' },
+    ],
+  },
+];
+const crossArticles = await getCollection('articles', a => a.data.category === 'running');
+crossArticles.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+---
+<CategoryArchive
+  seoTitle="Zapatillas para Crossfit, Gym, Spinning y Pádel 2026: Guías"
+  seoDescription="Guías de zapatillas para crossfit, gimnasio, spinning y pádel: qué necesita cada deporte, para quién es cada modelo y sus contras."
+  crumb="Otros deportes"
+  heading="Otros deportes"
+  eyebrow={`${articles.length} guías`}
+  groups={groups}
+  articles={articles}
+  crossTitle="Guías de running"
+  crossArticles={crossArticles}
+>
+  <p>
+    Una zapatilla de correr no sirve para todo. En crossfit y en el gimnasio necesitas una base
+    estable para levantar peso; en spinning, una suela rígida compatible con calas; y en pádel,
+    agarre y sujeción lateral para los cambios de dirección.
+  </p>
+  <p>
+    Estas guías explican qué pedirle a la zapatilla en cada deporte, para quién es cada modelo y
+    cuáles son sus contras. Consulta <a href="/metodologia/">cómo elaboramos nuestras guías</a>.
+  </p>
+</CategoryArchive>
